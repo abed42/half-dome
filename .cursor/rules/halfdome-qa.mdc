@@ -1,0 +1,10 @@
+---
+description: Half Dome's QA flow, to run before landing a UI change
+alwaysApply: true
+---
+
+Before you land a UI change in Half Dome, run `node halfdome/qa/run.mjs` and read the report it prints. It launches a hidden Half Dome on a throwaway profile and checks the New Tab page, the ⌘T command bar, Half Dome's layout defaults and the console for errors.
+
+A native change (Swift, Objective-C, pods, assets) needs a build first: `scripts/agent/build-app --as cursor --adhoc --prebuilt-engine`, then `node halfdome/qa/run.mjs --app <the path it printed>`.
+
+Every UI bug fix adds a check to `halfdome/qa/checks.mjs` that fails without the fix. The details are in `.claude/skills/qa/SKILL.md`.
